@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaron Awas Alpha | Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+        html { scroll-behavior: smooth; }
+        
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+        .scan-line { animation: scan 4s linear infinite; }
+
+        /* Custom Context Menu Styling */
+        #custom-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-black text-white selection:bg-white selection:text-black overflow-x-hidden">
+
+    <div id="loader" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center transition-opacity duration-1000">
+        <h2 class="text-white text-xs uppercase tracking-[0.8em] animate-pulse">Siralpha Studios</h2>
+        <div class="mt-6 w-48 h-[1px] bg-zinc-800 relative">
+            <div id="loader-bar" class="absolute inset-0 bg-white w-0 transition-all duration-300"></div>
+        </div>
+    </div>
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl flex items-center">
+        <ul class="flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-white/50">
+            <li><a href="#uiux" class="nav-link hover:text-white transition-colors">UI/UX</a></li>
+            <li><a href="#web" class="nav-link hover:text-white transition-colors">Web</a></li>
+            <li><a href="#dev" class="nav-link hover:text-white transition-colors">Dev</a></li>
+            <li><a href="#photo" class="nav-link hover:text-white transition-colors">Photo</a></li>
+            <li><a href="#video" class="nav-link hover:text-white transition-colors">Video</a></li>
+            <li><a href="#contact" class="nav-link hover:text-white transition-colors text-white">Hire</a></li>
+        </ul>
+        <div class="hidden md:flex items-center ml-6 border-l border-white/10 pl-6 gap-4 text-white/30">
+            <button onclick="setViewport('desktop')" class="hover:text-white transition-colors">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button onclick="setViewport('mobile')" class="hover:text-white transition-colors">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <section id="uiux" class="panel bg-black overflow-hidden">
+        <div class="gallery-container absolute inset-0 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <img src="assets/images/ui1.jpg" alt="Design 1">
+                    <img src="assets/images/ui2.jpg" alt="Design 2">
+                    <img src="assets/images/ui3.jpg" alt="Design 3">
+                    <img src="assets/images/ui4.jpg" alt="Design 4">
+                    <img src="assets/images/ui1.jpg" alt="Design 1">
+                    <img src="assets/images/ui2.jpg" alt="Design 2">
+                    <img src="assets/images/ui3.jpg" alt="Design 3">
+                    <img src="assets/images/ui4.jpg" alt="Design 4">
+                </div>
+            </div>
+        </div>
+        <div class="content-wrapper relative z-10 pointer-events-none">
+            <h1 class="reveal-text">UI/UX <br> Developer</h1>
+            <p class="sub-text">Designing human-centered digital interfaces.</p>
+        </div>
+    </section>
+
+    <section id="web" class="panel bg-zinc-950 overflow-hidden">
+        <div id="code-bg" class="absolute inset-0 opacity-10 font-mono text-[10px] text-zinc-500 p-10 pointer-events-none select-none whitespace-pre leading-relaxed will-change-transform"></div>
+        
+        <div class="content-wrapper relative z-10 w-full max-w-6xl">
+            <div class="relative mx-auto mb-10 w-[80%] max-w-4xl group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-white/20 to-transparent rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative bg-black border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+                    <div class="bg-zinc-900/50 px-4 py-2 border-b border-white/5 flex items-center gap-2">
+                        <div class="flex gap-1.5"><div class="w-2 h-2 rounded-full bg-red-500/20"></div><div class="w-2 h-2 rounded-full bg-yellow-500/20"></div><div class="w-2 h-2 rounded-full bg-green-500/20"></div></div>
+                        <div class="mx-auto bg-black/40 px-3 py-0.5 rounded text-[8px] text-zinc-500 font-mono">siralpha.dev/portfolio</div>
+                    </div>
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/web-project.jpg" alt="Web Project" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                        <div class="scan-line absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-transparent h-20 w-full -translate-y-full"></div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-white text-black px-4 py-1 text-[9px] font-black uppercase tracking-widest rounded shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500">Live Build v2.0</div>
+            </div>
+
+            <h1 class="reveal-text">Website <br> Designer</h1>
+            <p class="sub-text">High-performance, responsive web architectures.</p>
+            <div class="mt-8 flex gap-3 justify-center">
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">Tailwind</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">GSAP</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="dev" class="panel bg-black overflow-hidden">
+        <canvas id="matrixCanvas" class="absolute inset-0 opacity-20"></canvas>
+        <div class="content-wrapper relative z-10">
+            <h1 class="reveal-text">Software <br> Developer</h1>
+            <p class="sub-text">Python, Flask, and Database Management expert.</p>
+        </div>
+    </section>
+
+    <section id="photo" class="panel bg-black overflow-hidden group">
+        <div class="absolute inset-0 z-0 flex flex-col md:flex-row gap-2 p-2 opacity-50 grayscale group-hover:grayscale-0 transition-all duration-1000">
+            <div class="w-full md:w-1/2 h-full overflow-hidden rounded-lg border border-white/5">
+                <img src="assets/images/hero-photo.jpg" alt="Main Photo" class="w-full h-full object-cover transition-transform duration-[10000ms] group-hover:scale-110">
+            </div>
+            <div class="w-full md:w-1/2 h-full flex flex-col gap-2">
+                <div class="h-1/2 w-full overflow-hidden rounded-lg border border-white/5">
+                    <img src="assets/images/photo-2.jpg" alt="Photo 2" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="h-1/2 w-full flex gap-2">
+                    <div class="w-1/2 h-full overflow-hidden rounded-lg border border-white/5">
+                        <img src="assets/images/photo-3.jpg" alt="Photo 3" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="w-1/2 h-full overflow-hidden rounded-lg border border-white/5">
+                        <img src="assets/images/photo-4.jpg" alt="Photo 4" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-wrapper relative z-10 text-center pointer-events-none">
+            <h1 class="reveal-text">Photographer</h1>
+            <p class="sub-text">Capturing the essence of the moment via Siralpha.</p>
+            <div class="pointer-events-auto">
+                <a href="https://instagram.com/sir.alphaa" target="_blank" class="mt-12 inline-block px-8 py-3 border border-white/20 rounded-full text-[10px] tracking-[0.5em] uppercase hover:bg-white hover:text-black transition-all duration-500 backdrop-blur-sm">
+                    Enter Gallery
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 right-10 z-20 font-mono text-[8px] text-white/30 uppercase tracking-[0.4em] hidden md:block text-right">
+            SHOT BY SIRALPHA<br>© 2026 KAMPALA, UG
+        </div>
+    </section>
+
+    <section id="video" class="panel bg-black overflow-hidden group">
+        <div class="absolute inset-0 z-0 flex gap-1 opacity-40 grayscale group-hover:grayscale-0 transition-all duration-1000">
+            <div class="w-full md:w-2/3 h-full overflow-hidden">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover"><source src="assets/videos/showreel.mp4" type="video/mp4"></video>
+            </div>
+            <div class="hidden md:flex flex-col w-1/3 gap-1">
+                <div class="h-1/2 overflow-hidden"><video autoplay muted loop playsinline class="w-full h-full object-cover"><source src="assets/videos/broll-1.mp4" type="video/mp4"></video></div>
+                <div class="h-1/2 overflow-hidden"><video autoplay muted loop playsinline class="w-full h-full object-cover"><source src="assets/videos/broll-2.mp4" type="video/mp4"></video></div>
+            </div>
+        </div>
+        <div class="content-wrapper relative z-20 pointer-events-none">
+            <h1 class="reveal-text">Videographer</h1>
+            <p class="sub-text">Cinematic storytelling and visual production.</p>
+        </div>
+        <div class="absolute bottom-10 left-10 z-20 font-mono text-[9px] text-white/40 uppercase tracking-widest">
+            REC <span class="text-red-600 animate-pulse">●</span> 00:24:59:12
+        </div>
+    </section>
+
+    <section id="contact" class="bg-white text-black min-h-screen relative z-30 flex items-center justify-center">
+        <div class="content-wrapper text-center">
+            <h1 class="reveal-text !text-black !opacity-100">Let's Work</h1>
+            <div class="mt-12 flex flex-col md:flex-row gap-12 items-center justify-center">
+                <a href="https://wa.me/256762814478" target="_blank" class="contact-link group">
+                    <span class="block text-[10px] uppercase tracking-widest text-zinc-400 group-hover:text-black transition-colors">WhatsApp</span>
+                    <span class="text-xl font-bold">+256 762 814 478</span>
+                </a>
+                <a href="https://www.instagram.com/sir.alphaa" target="_blank" class="contact-link group">
+                    <span class="block text-[10px] uppercase tracking-widest text-zinc-400 group-hover:text-black transition-colors">Instagram</span>
+                    <span class="text-xl font-bold">@sir.alphaa</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="custom-menu" class="fixed z-[200] hidden bg-white/10 backdrop-blur-2xl border border-white/20 p-4 rounded-xl shadow-2xl w-64 pointer-events-none opacity-0 scale-90">
+        <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-black font-black text-[10px]">α</div>
+                <div><p class="text-[10px] font-black uppercase tracking-widest leading-none">Siralpha Studios</p></div>
+            </div>
+            <ul class="text-[9px] uppercase tracking-widest flex flex-col gap-3">
+                <li class="text-white/60">Asset Protected</li>
+                <li><a href="#contact" class="hover:text-white transition-colors">Book a Shoot</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <button id="backToTop" class="fixed bottom-8 right-8 z-[60] bg-white text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 translate-y-10 transition-all duration-500">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

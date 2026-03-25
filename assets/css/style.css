@@ -1,0 +1,200 @@
+/* --- GLOBAL & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* The 'sticky' effect creates that professional overlay feel 
+   as the user scrolls through your sections.
+*/
+section.panel {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #000;
+    z-index: 1;
+}
+
+/* Override for Contact - it should sit on top at the end */
+#contact {
+    position: relative !important;
+    z-index: 50; 
+    background-color: #fff;
+    color: #000;
+}
+
+.content-wrapper {
+    text-align: center;
+    padding: 0 20px;
+    z-index: 20;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    opacity: 0; /* Handled by GSAP */
+}
+
+.sub-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 1.5rem;
+    letter-spacing: 4px;
+    opacity: 0; /* Handled by GSAP */
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* --- WEB SECTION TERMINAL & GRID --- */
+#code-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    white-space: pre;
+    will-change: transform;
+    pointer-events: none;
+    line-height: 1.8;
+}
+
+#web {
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* --- PHOTO SECTION VIGNETTE --- */
+#photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.9) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* --- VIDEO SECTION CINEMATIC BARS --- */
+/* These bars slide in when you hover to create a "Movie" feel */
+#video::before, #video::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background: black;
+    z-index: 25;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#video::before { top: 0; transform: translateY(-100%); }
+#video::after { bottom: 0; transform: translateY(100%); }
+
+#video:hover::before, #video:hover::after {
+    transform: translateY(0);
+}
+
+/* --- UI GALLERY MARQUEE --- */
+.marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    gap: 20px;
+    animation: scroll-left 30s linear infinite; 
+}
+
+.marquee-content img {
+    width: 400px; 
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+    filter: grayscale(1) brightness(0.5);
+    transition: all 0.6s ease;
+}
+
+.marquee:hover .marquee-content img {
+    filter: grayscale(0) brightness(1);
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- TECH TAGS --- */
+.tech-tag {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    font-size: 9px;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    color: #000;
+    border-color: #fff;
+    background: #fff;
+}
+
+/* --- MOBILE OPTIMIZATIONS --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem !important;
+        letter-spacing: -2px;
+    }
+    
+    .sub-text {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+    }
+
+    #code-bg {
+        opacity: 0.05; /* Dimmer on mobile for readability */
+    }
+    
+    .marquee-content img {
+        width: 250px;
+        height: 180px;
+    }
+    
+    /* Ensure the triple grid stacks vertically on phones */
+    #video .flex-col {
+        display: none !important; 
+    }
+}
+
+/* --- UTILS --- */
+#backToTop {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#backToTop:hover {
+    background-color: #fff;
+    color: #000;
+}
